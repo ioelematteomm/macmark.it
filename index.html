@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Macmark - Direct Marketing & Contact Center | Lead e Call Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --orange-primary: #E9530E;
+            --orange-dark: #C94208;
+            --yellow-primary: #F9AF17;
+            --yellow-light: #FFC947;
+            --red-accent: #D32F2F;
+            --white: #FFFFFF;
+            --gray-light: #F5F5F5;
+            --gray-medium: #E0E0E0;
+            --gray-text: #424242;
+            --black: #1A1A1A;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--black);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: linear-gradient(135deg, var(--orange-primary) 0%, var(--yellow-primary) 100%);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(233, 83, 14, 0.3);
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--white);
+            text-decoration: none;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            margin-top: -5px;
+            opacity: 0.95;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+        }
+
+        nav a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--red-accent) 0%, var(--orange-primary) 100%);
+            color: var(--white);
+            padding: 1rem 2rem;
+            border: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(211, 47, 47, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(211, 47, 47, 0.6);
+            background: linear-gradient(135deg, var(--orange-primary) 0%, var(--yellow-primary) 100%);
+        }
+
+        .icon-btn {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid var(--white);
+            cursor: pointer;
+            padding: 0.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .icon-btn:hover {
+            background: var(--white);
+            transform: scale(1.1);
+        }
+
+        .icon-btn svg {
+            width: 22px;
+            height: 22px;
+            fill: var(--white);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: var(--white);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+            background: linear-gradient(135deg, var(--gray-light) 0%, var(--white) 50%, var(--yellow-light) 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(249,175,23,0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(233,83,14,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-container {
+            display: flex;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 5%;
+            gap: 4rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--orange-primary), var(--yellow-primary));
+            color: var(--white);
+            padding: 0.6rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(233, 83, 14, 0.3);
+            width: fit-content;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--black);
+            font-weight: 800;
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(135deg, var(--orange-primary), var(--red-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+        }
+
+        .hero-content p {
+            font-size: 1.15rem;
+            color: var(--gray-text);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+            font-weight: 600;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-large {
+            padding: 1.3rem 2.8rem;
+            font-size: 0.95rem;
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--orange-primary);
+            border: 3px solid var(--orange-primary);
+            box-shadow: 0 4px 15px rgba(233, 83, 14, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: var(--orange-primary);
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(233, 83, 14, 0.4);
+        }
+
+        .hero-image {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(233, 83, 14, 0.3);
+            transform: rotate(2deg);
+            transition: transform 0.3s ease;
+        }
+
+        .image-container:hover {
+            transform: rotate(0deg);
+        }
+
+        .image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .image-accent {
+            position: absolute;
+            bottom: -30px;
+            left: -30px;
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, var(--yellow-primary), var(--orange-primary));
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: linear-gradient(135deg, var(--orange-primary) 0%, var(--red-accent) 100%);
+            padding: 4rem 5%;
+            display: flex;
+            justify-content: center;
+            gap: 6rem;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 20;
+        }
+
+        .stat-item {
+            text-align: center;
+            color: var(--white);
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            font-family: 'Montserrat', sans-serif;
+            display: block;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            opacity: 0.95;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 6rem 5%;
+            background: var(--white);
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            color: var(--black);
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .section-header h2 span {
+            color: var(--orange-primary);
+            position: relative;
+        }
+
+        .section-header h2 span::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 12px;
+            background: var(--yellow-primary);
+            opacity: 0.4;
+            z-index: -1;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--gray-text);
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 600;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, var(--white) 0%, var(--gray-light) 100%);
+            padding: 3rem 2.5rem;
+            border-radius: 20px;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--orange-primary), var(--yellow-primary), var(--red-accent));
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--orange-primary);
+            box-shadow: 0 15px 40px rgba(233, 83, 14, 0.2);
+        }
+
+        .service-card.featured {
+            background: linear-gradient(135deg, var(--orange-primary), var(--red-accent));
+            color: var(--white);
+            transform: scale(1.05);
+        }
+
+        .service-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+            box-shadow: 0 20px 50px rgba(233, 83, 14, 0.4);
+        }
+
+        .service-card.featured h3,
+        .service-card.featured p {
+            color: var(--white);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--orange-primary), var(--yellow-primary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .service-card.featured .service-icon {
+            background: var(--white);
+            color: var(--orange-primary);
+        }
+
+        .service-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: var(--orange-primary);
+            font-weight: 700;
+        }
+
+        .service-card p {
+            color: var(--gray-text);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .badge-featured {
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            background: var(--yellow-primary);
+            color: var(--black);
+            padding: 0.4rem 3rem;
+            font-weight: 700;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transform: rotate(45deg);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--yellow-primary) 0%, var(--orange-primary) 50%, var(--red-accent) 100%);
+            padding: 6rem 5%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-section h2 {
+            font-size: 3rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .cta-section p {
+            font-size: 1.3rem;
+            color: var(--white);
+            margin-bottom: 2.5rem;
+            font-weight: 600;
+            opacity: 0.95;
+        }
+
+        .btn-white {
+            background: var(--white);
+            color: var(--orange-primary);
+            padding: 1.5rem 3.5rem;
+            font-size: 1rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-white:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            background: var(--gray-light);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .hero-container {
+                flex-direction: column;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .image-container {
+                max-width: 100%;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .stats {
+                gap: 3rem;
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .service-card.featured {
+                transform: scale(1);
+            }
+
+            .cta-section h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-large {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 85%;
+            max-width: 400px;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--orange-primary) 0%, var(--yellow-primary) 100%);
+            z-index: 2000;
+            padding: 6rem 2rem 2rem;
+            transition: right 0.3s ease;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.3);
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu ul {
+            list-style: none;
+        }
+
+        .mobile-menu li {
+            margin-bottom: 1.5rem;
+        }
+
+        .mobile-menu a {
+            text-decoration: none;
+            color: var(--white);
+            font-size: 1.4rem;
+            font-weight: 700;
+            display: block;
+            padding: 0.8rem 0;
+            border-bottom: 2px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu a:hover {
+            padding-left: 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1500;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .close-menu {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: rgba(255,255,255,0.2);
+            border: 2px solid var(--white);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .close-menu:hover {
+            background: var(--white);
+            color: var(--orange-primary);
+            transform: rotate(90deg);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .service-card {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .service-card:nth-child(1) { animation-delay: 0.1s; }
+        .service-card:nth-child(2) { animation-delay: 0.2s; }
+        .service-card:nth-child(3) { animation-delay: 0.3s; }
+        .service-card:nth-child(4) { animation-delay: 0.4s; }
+        .service-card:nth-child(5) { animation-delay: 0.5s; }
+        .service-card:nth-child(6) { animation-delay: 0.6s; }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">
+            MACMARK
+            <span>DIRECT MARKETING & CONTACT CENTER</span>
+        </a>
+
+        <nav>
+            <ul>
+                <li><a href="#azienda">Home</a></li>
+                <li><a href="#servizi">Azienda</a></li>
+                <li><a href="#business-agenda">News</a></li>
+                <li><a href="#business-agenda">Contattaci</a></li>
+                <li><a href="#business-agenda">Lavora con noi</a></li>
+                <li><a href="#contatti">#CHIAMAILFUTURO</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-actions">
+            <a href="https://macmark.it/wp-content/uploads/2026/01/Company-Profile-MacMark-2026-definitivo-ok.pdf" class="btn-primary">Company Profile</a>
+            
+            <button class="icon-btn" aria-label="Profilo">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+            </button>
+
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="overlay" onclick="toggleMenu()"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="close-menu" onclick="toggleMenu()">×</button>
+        <ul>
+            <li><a href="#azienda">Azienda</a></li>
+            <li><a href="#servizi">Servizi</a></li>
+            <li><a href="#business-agenda">Business Agenda</a></li>
+            <li><a href="#contatti">Contatti</a></li>
+            <li><a href="#preventivo" style="font-weight: 800; background: rgba(255,255,255,0.2); padding: 0.5rem 1rem; border-radius: 20px; margin-top: 1rem;">Richiedi Preventivo</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="badge">10 Anni di Esperienza</div>
+                <h1>
+                    Trasformiamo i Lead in 
+                    <span>Risultati Concreti</span>
+                </h1>
+                <p>
+                    MacMark è l'agenzia di direct marketing che unisce liste di lead ad alta profilazione 
+                    a strumenti operativi avanzati. Call center, advertising online e soluzioni su misura 
+                    per massimizzare le tue campagne e convertire i contatti in clienti.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#preventivo" class="btn-primary btn-large">Scopri Business Agenda</a>
+                    <a href="#servizi" class="btn-primary btn-large btn-secondary">I Nostri Servizi</a>
+                </div>
+            </div>
+            
+            <div class="hero-image">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?w=800&h=600&fit=crop" alt="Team MacMark al lavoro">
+                </div>
+                <div class="image-accent"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stat-item">
+            <span class="stat-number">10+</span>
+            <span class="stat-label">Anni di Esperienza</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">160K</span>
+            <span class="stat-label">Chiamate/Mese</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">30+</span>
+            <span class="stat-label">Soluzioni Attive</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">7</span>
+            <span class="stat-label">Aree di Business</span>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="servizi">
+        <div class="section-header">
+            <h2>I Nostri <span>Servizi</span></h2>
+            <p>Soluzioni integrate di direct marketing e comunicazione progettate per supportare 
+            la crescita del tuo business con risultati misurabili</p>
+        </div>
+
+        <div class="services-grid">
+            <!-- Business Agenda - Featured -->
+            <div class="service-card featured" id="business-agenda">
+                <div class="badge-featured">Top Service</div>
+                <div class="service-icon">📅</div>
+                <h3>Business Agenda</h3>
+                <p>Il nostro servizio di punta che combina call center, anagrafiche ad alta profilazione 
+                e web application dedicata per la gestione degli appuntamenti della tua forza vendita. 
+                Un sistema completo per ottimizzare tempi e aumentare le conversioni.</p>
+            </div>
+
+            <!-- Call Center -->
+            <div class="service-card">
+                <div class="service-icon">📞</div>
+                <h3>Call Center 360°</h3>
+                <p>Cuore pulsante della nostra attività. Offriamo servizi inbound e outbound completi, 
+                con operatori formati e tecnologie all'avanguardia per gestire ogni tipo di campagna 
+                telefonica con professionalità e risultati concreti.</p>
+            </div>
+
+            <!-- Lead Generation -->
+            <div class="service-card">
+                <div class="service-icon">🎯</div>
+                <h3>Lead 4 Your Business</h3>
+                <p>Mettiamo a disposizione liste di anagrafiche altamente profilate e selezionate, 
+                pronte per essere convertite in clienti. Database aggiornati e segmentati per settore, 
+                territorio e target specifico.</p>
+            </div>
+
+            <!-- Advertising Online -->
+            <div class="service-card">
+                <div class="service-icon">📱</div>
+                <h3>Advertising Online</h3>
+                <p>Curiamo la tua promozione sui motori di ricerca e sui social media con strategie 
+                data-driven. SEO, SEM, social advertising e content marketing per massimizzare la 
+                tua visibilità digitale.</p>
+            </div>
+
+            <!-- SMS & Email Marketing -->
+            <div class="service-card">
+                <div class="service-icon">✉️</div>
+                <h3>SMS & Email Marketing</h3>
+                <p>Raggiungi, incuriosisci e offri opportunità a clienti targetizzati con campagne 
+                di messaging diretto. Comunicazioni personalizzate che catturano l'attenzione e 
+                generano engagement immediato.</p>
+            </div>
+
+            <!-- TelCo -->
+            <div class="service-card">
+                <div class="service-icon"></div>
+                <h3>Servizio TelCo</h3>
+                <p>Soluzioni di telecomunicazione complete per il tuo business. Connettività, 
+                telefonia VoIP e servizi ICT per mantenere la tua azienda sempre connessa e 
+                competitiva sul mercato.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="preventivo">
+        <div class="cta-content">
+            <h2>Pronto a Far Crescere il Tuo Business?</h2>
+            <p>Unisciti alle aziende che hanno già trasformato i loro lead in risultati concreti. 
+            Contattaci oggi stesso per una consulenza gratuita e scopri come MacMark può 
+            rivoluzionare la tua strategia di marketing.</p>
+            <a href="mailto:info@macmark.it" class="btn-primary btn-white btn-large">
+                Richiedi una Consulenza Gratuita
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contatti">
+        <p>&copy; 2026 MacMark S.r.l. - Direct Marketing & Contact Center | 
+        Via E. De Amicis snc, 87036 Rende (CS) | info@macmark.it</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const overlay = document.querySelector('.overlay');
+            mobileMenu.classList.toggle('active');
+            overlay.classList.toggle('active');
+            document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    if (document.getElementById('mobileMenu').classList.contains('active')) {
+                        toggleMenu();
+                    }
+                }
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.boxShadow = '0 4px 30px rgba(233, 83, 14, 0.4)';
+            } else {
+                header.style.boxShadow = '0 4px 20px rgba(233, 83, 14, 0.3)';
+            }
+        });
+
+        // Animate stats on scroll
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.6s ease forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stat-item').forEach(stat => {
+            observer.observe(stat);
+        });
+    </script>
+</body>
+</html>
